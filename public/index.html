@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#73150f">
   <meta name="description" content="可可牛 KoKo Bowl - 鲜肉手工卤，现卤不隔夜。">
   <title>可可牛 KoKo Bowl｜鲜肉手工卤</title>
-  <link rel="preload" href="assets/logo-koko.png" as="image">
+  <link rel="preload" href="assets/logo-koko-clean.png" as="image">
   <link rel="preload" href="assets/hero-beef.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -16,7 +16,7 @@
 
   <header class="site-header" data-header>
     <a class="brand" href="#home" aria-label="可可牛首页">
-      <img src="assets/logo-koko.png" alt="可可牛 KoKo Bowl">
+      <img src="assets/logo-koko-clean.png" alt="可可牛 KoKo Bowl">
     </a>
 
     <nav class="desktop-nav" aria-label="主导航">
@@ -74,9 +74,11 @@
           <span data-language-label>简体中文</span><span aria-hidden="true">⌄</span>
         </button>
         <div class="language-dropdown">
-          <button type="button" data-language="简体中文">简体中文 <span>当前</span></button>
-          <button type="button" data-language="繁體中文">繁體中文 <span>筹备中</span></button>
-          <button type="button" data-language="English">English <span>Coming soon</span></button>
+          <button type="button" data-language="简体中文" data-language-code="zh-CN">简体中文 <span>当前</span></button>
+          <button type="button" data-language="繁體中文" data-language-code="zh-HK">繁體中文 <span>规划中</span></button>
+          <button type="button" data-language="English" data-language-code="en">English <span>Planned</span></button>
+          <button type="button" data-language="日本語" data-language-code="ja">日本語 <span>準備中</span></button>
+          <button type="button" data-language="한국어" data-language-code="ko">한국어 <span>준비중</span></button>
         </div>
       </div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
@@ -97,7 +99,14 @@
         <a href="#contact"><span>06</span>联系我们</a>
       </nav>
       <div class="mobile-menu__foot">
-        <span>简体中文</span><span>鲜肉手工卤 · 现卤不隔夜</span>
+        <div class="mobile-languages" aria-label="语言方向">
+          <button type="button" data-language="简体中文" data-language-code="zh-CN">简</button>
+          <button type="button" data-language="繁體中文" data-language-code="zh-HK">繁</button>
+          <button type="button" data-language="English" data-language-code="en">EN</button>
+          <button type="button" data-language="日本語" data-language-code="ja">日</button>
+          <button type="button" data-language="한국어" data-language-code="ko">한</button>
+        </div>
+        <span>鲜肉手工卤 · 现卤不隔夜</span>
       </div>
     </div>
   </div>
@@ -344,7 +353,7 @@
         </div>
       </div>
       <footer>
-        <img src="assets/logo-koko.png" alt="可可牛 KoKo Bowl">
+        <img src="assets/logo-koko-clean.png" alt="可可牛 KoKo Bowl">
         <p>鲜肉手工卤 · 现卤不隔夜</p>
         <p>© 2025 KOKO BOWL. ALL RIGHTS RESERVED.</p>
       </footer>
