@@ -113,30 +113,12 @@
         </div>
 
         <div class="drop-scene" aria-hidden="true">
-          <div class="beef-chunks">
-            <i class="beef-chunk" style="--x:-28;--fall:1.04;--spin:180;--scale:.75;--crop-x:12%"></i>
-            <i class="beef-chunk" style="--x:-13;--fall:.95;--spin:-130;--scale:1;--crop-x:38%"></i>
-            <i class="beef-chunk" style="--x:4;--fall:1.12;--spin:210;--scale:.68;--crop-x:62%"></i>
-            <i class="beef-chunk" style="--x:23;--fall:.99;--spin:-210;--scale:.9;--crop-x:82%"></i>
-            <i class="beef-chunk" style="--x:35;--fall:1.08;--spin:150;--scale:.62;--crop-x:48%"></i>
-            <i class="beef-chunk" style="--x:-36;--fall:.88;--spin:-150;--scale:.58;--crop-x:70%"></i>
-            <i class="beef-chunk" style="--x:13;--fall:.82;--spin:260;--scale:.82;--crop-x:24%"></i>
-            <i class="beef-chunk" style="--x:-2;--fall:1.2;--spin:-240;--scale:.55;--crop-x:88%"></i>
-          </div>
+          <div class="ingredient-rain"></div>
           <div class="steam"><i></i><i></i><i></i><i></i></div>
           <div class="pressure-cooker open-pot">
-            <div class="pot-back-rim"></div>
-            <div class="broth">
-              <i class="broth-ripple"></i><i class="broth-ripple"></i><i class="broth-ripple"></i>
-              <b class="spice spice-a">✦</b><b class="spice spice-b">✦</b><b class="spice spice-c">●</b>
-            </div>
-            <div class="pot-front-rim"></div>
-            <div class="cooker-body">
-              <span class="pot-mark">可可牛</span>
-              <small>鲜 肉 现 卤</small>
-            </div>
-            <div class="cooker-handle left"></div>
-            <div class="cooker-handle right"></div>
+            <img class="hero-pot-image hero-pot-back" src="assets/hero-pot-solid-cutout.webp" alt="">
+            <div class="pot-water" aria-hidden="true"></div>
+            <img class="hero-pot-image hero-pot-front" src="assets/hero-pot-solid-cutout.webp" alt="">
           </div>
         </div>
 
@@ -145,7 +127,6 @@
           <div><i data-progress-bar></i></div>
           <p data-progress-label>鲜肉切块</p>
         </div>
-        <p class="scroll-hint">向下滚动 <span>↓</span></p>
       </div>
     </section>
 
@@ -204,6 +185,61 @@
           <li class="reveal"><span>03</span><h3>现场压卤</h3><p>秘制卤料与鲜牛肉入高压锅，让香味进肉，让时间做事。</p></li>
           <li class="reveal"><span>04</span><h3>现场开卤</h3><p>实时开锅，眼见为实，耳鼻共鸣；今日现卤，绝不隔夜。</p></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="daily-proof" id="daily-proof" aria-label="可可牛每日现做证据">
+      <div class="proof-wrap">
+        <div class="proof-copy reveal">
+          <p class="eyebrow"><span>真章</span> DAILY PROOF</p>
+          <h2>每天的分寸，<br><em>从入锅开始。</em></h2>
+          <p class="proof-lead">看得见的动作，不必被解释得太满。鲜肉入锅，热气翻起，火候把一餐慢慢推到合适的位置。</p>
+        </div>
+
+        <div class="proof-visual reveal">
+          <figure class="proof-clip proof-clip--main">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/proof-beef-closeup.mov" type="video/quicktime">
+            </video>
+            <figcaption><span>01</span>鲜肉近景</figcaption>
+          </figure>
+          <figure class="proof-clip proof-clip--pour">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/proof-beef-pour.mov" type="video/quicktime">
+              <source src="assets/hero-beef-pour.mp4" type="video/mp4">
+            </video>
+            <figcaption><span>02</span>入锅</figcaption>
+          </figure>
+          <figure class="proof-clip proof-clip--steam">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/proof-steam-closeup.mov" type="video/quicktime">
+            </video>
+            <figcaption><span>03</span>上气</figcaption>
+          </figure>
+        </div>
+
+        <div class="proof-cards">
+          <article class="proof-card reveal">
+            <span>01</span>
+            <h3>现卤不是口号</h3>
+            <p>从鲜牛到店、现场改刀，到入锅压卤，核心工序留在门店里完成。</p>
+          </article>
+          <article class="proof-card reveal">
+            <span>02</span>
+            <h3>一碗饭有顺序</h3>
+            <p>先喝一口牛骨汤暖胃，再把鲜卤牛肉与原汁拌入米饭；酸菜、滑蛋和时蔬，是让一餐更完整的分寸。</p>
+          </article>
+          <article class="proof-card reveal">
+            <span>03</span>
+            <h3>分类说清楚</h3>
+            <p>A、B、C、D 不代表食材优劣，只把食材状态与制作方式讲明白：新鲜、冷冻、预处理、熟制，都不藏着说。</p>
+          </article>
+          <article class="proof-card reveal">
+            <span>04</span>
+            <h3>根在热卤，味要开阔</h3>
+            <p>不把地方风味做成符号。可可牛保留鲜肉与卤火的根，也让酸、甜、辣与清爽配菜进入现代节奏。</p>
+          </article>
+        </div>
       </div>
     </section>
 
