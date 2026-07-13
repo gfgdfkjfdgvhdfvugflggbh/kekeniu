@@ -1082,3 +1082,238 @@ body { color: #261d1a; background: #e7e3d7; }
   .proof-card { min-height: auto; }
   .proof-card h3 { margin-top: 42px; }
 }
+
+/* Careers: recruitment as part of the store's daily discipline. */
+.careers {
+  position: relative;
+  overflow: hidden;
+  color: #f0ecdf;
+  background:
+    radial-gradient(circle at 84% 16%, rgba(195, 13, 35, .16), transparent 28%),
+    linear-gradient(128deg, #3a0508 0%, #58070d 58%, #6a0a12 100%);
+}
+.careers::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .14;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 76px, rgba(240,236,223,.16) 77px 78px),
+    repeating-linear-gradient(0deg, transparent 0 76px, rgba(240,236,223,.10) 77px 78px);
+  pointer-events: none;
+}
+.careers .section-heading,
+.career-benefits,
+.career-grid {
+  position: relative;
+  z-index: 1;
+}
+.careers .section-heading h2 em {
+  color: #e6d5bd;
+}
+.careers .section-heading > p {
+  color: rgba(240, 236, 223, .66);
+}
+.careers .eyebrow {
+  color: rgba(240, 236, 223, .68);
+}
+.careers .eyebrow span {
+  color: #58070d;
+  background: #f0ecdf;
+}
+.career-benefits {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: clamp(40px, 5vw, 76px);
+  border: 1px solid rgba(240, 236, 223, .18);
+  background: rgba(240, 236, 223, .055);
+  backdrop-filter: blur(10px);
+}
+.career-benefits span {
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  padding: 18px 10px;
+  border-right: 1px solid rgba(240, 236, 223, .18);
+  color: rgba(240, 236, 223, .84);
+  font: 500 16px/1.25 var(--serif);
+  letter-spacing: .08em;
+}
+.career-benefits span:last-child {
+  border-right: 0;
+}
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.career-card {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 2.6vw, 38px);
+  overflow: hidden;
+  color: #2a1713;
+  background: rgba(241, 236, 223, .96);
+  border: 1px solid rgba(240, 236, 223, .22);
+  box-shadow: 0 28px 78px rgba(30, 0, 5, .18);
+}
+.career-card::after {
+  content: "";
+  position: absolute;
+  right: -44px;
+  top: -44px;
+  width: 146px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(88, 7, 13, .13);
+  border-radius: 50%;
+}
+.career-number {
+  position: relative;
+  z-index: 1;
+  color: rgba(88, 7, 13, .48);
+  font-size: 11px;
+  letter-spacing: .22em;
+}
+.career-type {
+  margin: 72px 0 12px;
+  color: #8f5d42;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.career-card h3 {
+  margin: 0;
+  color: #58070d;
+  font: 500 clamp(34px, 3.4vw, 54px)/1.02 var(--serif);
+  letter-spacing: -.06em;
+}
+.career-salary {
+  margin: 18px 0 0;
+  color: #6e4b3b;
+  font-size: 14px;
+  letter-spacing: .02em;
+}
+.career-card ul {
+  margin: 34px 0 32px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 13px;
+}
+.career-card li {
+  position: relative;
+  padding-left: 16px;
+  color: rgba(42, 23, 19, .72);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.career-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .78em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b07853;
+}
+.career-apply {
+  margin-top: auto;
+  width: 100%;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 18px;
+  border: 1px solid #58070d;
+  color: #f0ecdf;
+  background: #58070d;
+  cursor: pointer;
+  transition: .25s;
+}
+.career-apply:hover {
+  transform: translateY(-2px);
+  background: #3d0509;
+  border-color: #3d0509;
+}
+.career-card--parttime {
+  background: linear-gradient(135deg, rgba(241, 236, 223, .98), rgba(222, 214, 199, .97));
+}
+.application-dialog {
+  width: min(720px, calc(100vw - 28px));
+}
+.application-dialog label:nth-child(4) {
+  grid-column: auto;
+}
+.application-dialog .field-full,
+.application-dialog .resume-field {
+  grid-column: 1 / -1;
+}
+.contact-dialog select {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+  color: var(--ink);
+  background: transparent;
+  outline: none;
+}
+.contact-dialog input[type="file"] {
+  border: 1px dashed rgba(88, 7, 13, .26);
+  padding: 14px;
+  background: rgba(88, 7, 13, .035);
+}
+.contact-dialog input:focus,
+.contact-dialog textarea:focus,
+.contact-dialog select:focus {
+  border-color: var(--red);
+}
+.contact-dialog .button[disabled] {
+  opacity: .55;
+  cursor: wait;
+}
+
+@media (max-width: 1180px) {
+  .career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .career-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .career-benefits span:nth-child(3n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .careers {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  .career-benefits,
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+  .career-benefits span {
+    min-height: 68px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(240, 236, 223, .18);
+  }
+  .career-benefits span:last-child {
+    border-bottom: 0;
+  }
+  .career-card {
+    min-height: auto;
+  }
+  .career-type {
+    margin-top: 48px;
+  }
+  .application-dialog label:nth-child(4),
+  .application-dialog .field-full,
+  .application-dialog .resume-field {
+    grid-column: auto;
+  }
+}

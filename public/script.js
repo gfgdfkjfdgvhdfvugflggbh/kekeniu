@@ -255,3 +255,69 @@ document.querySelector('[data-contact-form]').addEventListener('submit', event =
   event.currentTarget.reset();
   showToast('合作意向已保存在本机。正式上线时接入品牌方接口即可发送。');
 });
+
+const applicationDialog = document.querySelector('[data-application-dialog]');
+const applicationForm = document.querySelector('[data-application-form]');
+const applicationPosition = document.querySelector('[data-application-position]');
+const applicationSubmit = applicationForm?.querySelector('button[type="submit"]');
+const applicationSubmitLabel = applicationSubmit?.innerHTML;
+
+document.querySelectorAll('[data-open-application]').forEach(button => {
+  button.addEventListener('click', () => {
+    const job = button.dataset.job;
+    if (job && applicationPosition) applicationPosition.value = job;
+    applicationDialog.showModal();
+  });
+});
+
+document.querySelector('[data-close-application]')?.addEventListener('click', () => applicationDialog.close());
+applicationDialog?.addEventListener('click', event => {
+  if (event.target === applicationDialog) applicationDialog.close();
+});
+
+applicationForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+  const resume = formData.get('resume');
+  const snapshot = Object.fromEntries([...formData.entries()].filter(([, value]) => typeof value === 'string'));
+
+  if (resume && resume.size > 4 * 1024 * 1024) {
+    showToast('简历附件建议控制在 4MB 内，请压缩后再投递。');
+    return;
+  }
+
+  if (applicationSubmit) {
+    applicationSubmit.disabled = true;
+    applicationSubmit.innerHTML = '正在投递，请稍候…';
+  }
+
+  try {
+    if (window.location.protocol === 'file:') {
+      localStorage.setItem('koko-bowl-career-application-draft', JSON.stringify({ ...snapshot, savedAt: new Date().toISOString() }));
+      showToast('本地预览已保存投递信息；上线后会通过接口发送至招聘邮箱。');
+      applicationDialog.close();
+      form.reset();
+      return;
+    }
+
+    const response = await fetch('/api/apply', {
+      method: 'POST',
+      body: formData
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || '投递暂未成功，请稍后再试。');
+
+    showToast(result.message || '简历已投递，我们会尽快查看。');
+    applicationDialog.close();
+    form.reset();
+  } catch (error) {
+    localStorage.setItem('koko-bowl-career-application-draft', JSON.stringify({ ...snapshot, savedAt: new Date().toISOString() }));
+    showToast(error.message || '投递暂未成功，已先为您保存在本机。');
+  } finally {
+    if (applicationSubmit) {
+      applicationSubmit.disabled = false;
+      applicationSubmit.innerHTML = applicationSubmitLabel;
+    }
+  }
+});
